@@ -94,7 +94,23 @@ public class ProductService {
     public void delete(Long id) {
         productRepository.delete(find(id));
     }
+    @Transactional
+    public ProductResponse sell(Long id, int quantity) {
+        Product p = find(id);
+        if (quantity > p.getStock()) {
+            throw new ConflictException("Not enough stock: requested " + quantity
+                    + " but only " + p.getStock() + " available");
+        }
+        p.setStock(p.getStock() - quantity);
+        return toResponse(productRepository.save(p));
+    }
 
+    @Transactional
+    public ProductResponse restock(Long id, int quantity) {
+        Product p = find(id);
+        p.setStock(p.getStock() + quantity);
+        return toResponse(productRepository.save(p));
+    }
     private Product find(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Product " + id + " not found"));

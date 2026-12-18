@@ -6,7 +6,7 @@ import com.example.store.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
-
+import com.example.store.dto.QuantityRequest;
 import java.util.List;
 
 @RestController
@@ -37,4 +37,13 @@ public class ProductController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) { service.delete(id); }
+
+@PostMapping("/{id}/sell")
+public ProductResponse sell(@PathVariable Long id, @Valid @RequestBody QuantityRequest request) {
+    return service.sell(id, request.quantity());
 }
+
+@PostMapping("/{id}/restock")
+public ProductResponse restock(@PathVariable Long id, @Valid @RequestBody QuantityRequest request) {
+    return service.restock(id, request.quantity());
+}}
