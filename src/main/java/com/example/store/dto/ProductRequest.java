@@ -10,12 +10,19 @@ public record ProductRequest(
         @Positive(message = "price must be greater than 0")
         int price,
 
+        @NotNull(message = "stock is required")
         @Min(value = 0, message = "stock must be 0 or more")
-        int stock,
+        Integer stock,
 
         @NotNull(message = "categoryId is required")
         Long categoryId,
 
         @NotNull(message = "supplierId is required")
         Long supplierId) {
+
+        public ProductRequest {
+                if (name != null) {
+                        name = name.trim();
+                }
+        }
 }

@@ -14,4 +14,10 @@ public record SupplierRequest(
         @NotBlank(message = "city is required")
         @Size(max = 60, message = "city must be at most 60 characters")
         String city) {
+
+        public SupplierRequest {
+                if (name != null) {
+                        name = name.trim();
+                }
+        }
 }
