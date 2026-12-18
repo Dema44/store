@@ -1,0 +1,152 @@
+### ===== Categories =====
+GET http://localhost:8080/api/categories
+
+###
+GET http://localhost:8080/api/categories/1
+
+###
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{ "name": "Monitors" }
+
+### 400 - empty name
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{ "name": "" }
+
+### 409 - duplicate name
+POST http://localhost:8080/api/categories
+Content-Type: application/json
+
+{ "name": "Laptops" }
+
+### 404 - not found
+GET http://localhost:8080/api/categories/999
+
+###
+PUT http://localhost:8080/api/categories/2
+Content-Type: application/json
+
+{ "name": "Accessories" }
+
+### 409 - delete category that has products
+DELETE http://localhost:8080/api/categories/1
+
+###
+GET http://localhost:8080/api/categories/1/products
+
+### 404 - products of missing category
+GET http://localhost:8080/api/categories/999/products
+
+### ===== Suppliers =====
+GET http://localhost:8080/api/suppliers
+
+###
+GET http://localhost:8080/api/suppliers/1
+
+###
+POST http://localhost:8080/api/suppliers
+Content-Type: application/json
+
+{ "name": "Alex Hardware", "phone": "03123456", "city": "Alexandria" }
+
+### 400 - missing city
+POST http://localhost:8080/api/suppliers
+Content-Type: application/json
+
+{ "name": "No City Co", "phone": "123" }
+
+### 409 - duplicate name
+POST http://localhost:8080/api/suppliers
+Content-Type: application/json
+
+{ "name": "Nile Tech", "phone": "123", "city": "Cairo" }
+
+### 404 - not found
+GET http://localhost:8080/api/suppliers/999
+
+###
+PUT http://localhost:8080/api/suppliers/2
+Content-Type: application/json
+
+{ "name": "Nile Tech", "phone": "0225553333", "city": "Cairo" }
+
+### 409 - delete supplier that has products
+DELETE http://localhost:8080/api/suppliers/1
+
+###
+GET http://localhost:8080/api/suppliers/1/products
+
+### ===== Products =====
+GET http://localhost:8080/api/products
+
+###
+GET http://localhost:8080/api/products/1
+
+###
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{ "name": "Dell Monitor 24", "price": 5000, "stock": 10, "categoryId": 1, "supplierId": 1 }
+
+### 400 - bad price and stock
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{ "name": "Bad", "price": 0, "stock": -1, "categoryId": 1, "supplierId": 1 }
+
+### 409 - duplicate product name
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{ "name": "USB-C hub", "price": 900, "stock": 1, "categoryId": 2, "supplierId": 2 }
+
+### 404 - categoryId does not exist
+POST http://localhost:8080/api/products
+Content-Type: application/json
+
+{ "name": "Ghost", "price": 100, "stock": 1, "categoryId": 999, "supplierId": 1 }
+
+### 404 - product not found
+GET http://localhost:8080/api/products/999
+
+### OK - price change within 50%
+PUT http://localhost:8080/api/products/2
+Content-Type: application/json
+
+{ "name": "USB-C hub", "price": 1000, "stock": 40, "categoryId": 2, "supplierId": 2 }
+
+### 409 - price change more than 50%
+PUT http://localhost:8080/api/products/2
+Content-Type: application/json
+
+{ "name": "USB-C hub", "price": 5000, "stock": 40, "categoryId": 2, "supplierId": 2 }
+
+### Delete a product (use the id of the product you created)
+DELETE http://localhost:8080/api/products/3
+
+### ===== Sell / Restock =====
+POST http://localhost:8080/api/products/1/sell
+Content-Type: application/json
+
+{ "quantity": 2 }
+
+### 409 - selling more than stock
+POST http://localhost:8080/api/products/1/sell
+Content-Type: application/json
+
+{ "quantity": 500 }
+
+### 400 - quantity out of range
+POST http://localhost:8080/api/products/1/sell
+Content-Type: application/json
+
+{ "quantity": 5000 }
+
+###
+POST http://localhost:8080/api/products/1/restock
+Content-Type: application/json
+
+{ "quantity": 10 }
