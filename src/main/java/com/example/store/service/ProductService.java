@@ -94,6 +94,7 @@ public class ProductService {
     public void delete(Long id) {
         productRepository.delete(find(id));
     }
+
     @Transactional
     public ProductResponse sell(Long id, int quantity) {
         Product p = find(id);
@@ -111,6 +112,7 @@ public class ProductService {
         p.setStock(p.getStock() + quantity);
         return toResponse(productRepository.save(p));
     }
+
     private Product find(Long id) {
         return productRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Product " + id + " not found"));

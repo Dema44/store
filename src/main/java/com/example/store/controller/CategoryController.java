@@ -2,7 +2,9 @@ package com.example.store.controller;
 
 import com.example.store.dto.CategoryRequest;
 import com.example.store.dto.CategoryResponse;
+import com.example.store.dto.ProductResponse;
 import com.example.store.service.CategoryService;
+import com.example.store.service.ProductService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
@@ -14,9 +16,11 @@ import java.util.List;
 public class CategoryController {
 
     private final CategoryService service;
+    private final ProductService productService;
 
-    public CategoryController(CategoryService service) {
+    public CategoryController(CategoryService service, ProductService productService) {
         this.service = service;
+        this.productService = productService;
     }
 
     @GetMapping
@@ -24,6 +28,11 @@ public class CategoryController {
 
     @GetMapping("/{id}")
     public CategoryResponse getById(@PathVariable Long id) { return service.getById(id); }
+
+    @GetMapping("/{id}/products")
+    public List<ProductResponse> products(@PathVariable Long id) {
+        return productService.getByCategory(id);
+    }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
